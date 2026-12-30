@@ -1,0 +1,27 @@
+Asset Engine for Windows x64
+
+Extract the entire archive before starting asset-engine.exe. Keep the worker
+folder beside the executable. The portable edition skips the app installer.
+It still uses the same Windows user profile, settings, library, model cache
+and inference runtime as the installed edition.
+
+1. Make sure the Microsoft Edge WebView2 runtime is available.
+2. Install uv or Python 3.11. Git for Windows is recommended for Diffusers.
+3. Open Settings > Runtime to set up the isolated Python environment.
+   Use Repair / update if you are upgrading an older installation.
+4. Open Models to select and download a checkpoint. Model licenses vary.
+   Try Kokoro 82M in Voice for a short narration on CPU.
+5. Choose Use model and run a short job. Review it in Library.
+
+Runtime setup and model downloads require an internet connection. Model
+weights are separate downloads. Allow space for the runtime and model cache.
+For GPU models, use a compatible NVIDIA driver and start with VRAM on Auto.
+
+Close any running copy before switching editions or replacing this folder.
+Removing the folder leaves your outputs and user data in place.
+
+Documentation and data locations
+https://github.com/gh0stinthemirr0r/asset-engine#readme
+
+Downloads and SHA-256 checksums
+https://github.com/gh0stinthemirr0r/asset-engine/releases

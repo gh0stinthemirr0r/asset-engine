@@ -1,0 +1,22 @@
+# Asset Engine inference worker. PyTorch is installed separately from the
+# CUDA wheel index (see Settings > Runtime); diffusers is installed last,
+# from git main by default, because the newest pipelines land there first.
+transformers>=4.57.0
+accelerate>=1.10.0
+safetensors>=0.6.0
+huggingface_hub[hf_xet]>=0.35.0
+sentencepiece>=0.2.0
+protobuf>=5.0
+tiktoken>=0.9
+ftfy>=6.2
+regex>=2024.0
+gguf>=0.10.0
+imageio>=2.37.0
+imageio-ffmpeg>=0.6.0
+# LTX-2 re-compresses image conditionings with H.264 (CRF 18) to match training.
+av>=14.0
+pillow>=11.0
+numpy>=2.0.2
+# Bundles the eSpeak loader and ONNX Runtime for offline English narration.
+kokoro-onnx>=0.7.0,<0.8
+psutil>=6.0

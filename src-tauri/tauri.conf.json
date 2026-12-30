@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Asset Engine",
+  "version": "2.0.0",
+  "identifier": "studio.assetengine.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Asset Engine",
+        "width": 1480,
+        "height": 920,
+        "minWidth": 1100,
+        "minHeight": 700,
+        "center": true,
+        "decorations": false,
+        "transparent": false,
+        "resizable": true,
+        "dragDropEnabled": true,
+        "backgroundColor": "#0A0B0E",
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' asset: http://asset.localhost data: blob:; media-src 'self' asset: http://asset.localhost blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost",
+      "assetProtocol": {
+        "enable": true,
+        "scope": {
+          "allow": ["$APPLOCALDATA/**", "$APPDATA/**", "$PICTURE/**", "$VIDEO/**", "$HOME/**"],
+          "requireLiteralLeadingDot": false
+        }
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "category": "Graphics and Design",
+    "shortDescription": "Local multimedia generation studio",
+    "longDescription": "Asset Engine runs image, video, music, sound effect and speech models locally, with hardware-aware planning and a persistent job queue.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../worker/asset_worker/*.py": "worker/asset_worker/",
+      "../worker/asset_worker/adapters/*.py": "worker/asset_worker/adapters/",
+      "../worker/requirements.txt": "worker/requirements.txt"
+    },
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" }
+    }
+  }
+}

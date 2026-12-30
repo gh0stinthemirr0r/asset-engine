@@ -1,0 +1,1909 @@
+{
+  "version": 1,
+  "aspects": [
+    { "id": "16:9", "w": 16, "h": 9 },
+    { "id": "9:16", "w": 9, "h": 16 },
+    { "id": "1:1", "w": 1, "h": 1 },
+    { "id": "4:3", "w": 4, "h": 3 },
+    { "id": "3:4", "w": 3, "h": 4 },
+    { "id": "3:2", "w": 3, "h": 2 },
+    { "id": "2:3", "w": 2, "h": 3 },
+    { "id": "21:9", "w": 21, "h": 9 }
+  ],
+  "models": [
+    {
+      "id": "wan22-ti2v-5b",
+      "name": "Wan 2.2 TI2V 5B",
+      "family": "Wan 2.2",
+      "vendor": "Wan-AI",
+      "kind": "video",
+      "tasks": ["t2v", "i2v"],
+      "adapter": "wan22",
+      "tier": "recommended",
+      "summary": "Unified text- and image-to-video at 720p / 24 fps. The 16 GB sweet spot, and it chains segments into clips up to 60 s.",
+      "license": { "name": "Apache-2.0", "commercial": true, "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers" },
+      "gated": false,
+      "homepage": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "allow": ["model_index.json", "scheduler/*", "text_encoder/*", "tokenizer/*", "transformer/*", "vae/*"],
+          "sizeGb": 34.4
+        }
+      ],
+      "components": [
+        { "name": "text_encoder", "gb": 11.4, "role": "encoder" },
+        { "name": "transformer", "gb": 10.0, "role": "denoiser" },
+        { "name": "vae", "gb": 1.4, "role": "vae" }
+      ],
+      "activation": { "baseGb": 0.7, "gbPerKiloToken": 0.1, "patch": 32, "vaeDecodeGb": 6.5, "vaeDecodeTiledGb": 2.2 },
+      "video": { "fps": 24, "temporalCompression": 4, "maxFramesPerSegment": 121, "maxSeconds": 60, "chainable": true },
+      "constraints": { "multiple": 32, "minSide": 256, "maxSide": 1536, "minSteps": 1, "maxSteps": 100, "minGuidance": 0, "maxGuidance": 15 },
+      "tiers": [
+        { "id": "draft", "label": "480p", "pixels": 399360 },
+        { "id": "hd", "label": "720p", "pixels": 901120 }
+      ],
+      "defaults": {
+        "tier": "hd",
+        "aspect": "16:9",
+        "steps": 40,
+        "guidance": 5.0,
+        "seconds": 5.0,
+        "negativePrompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+      },
+      "presets": [
+        { "id": "draft", "label": "Draft", "tier": "draft", "steps": 20 },
+        { "id": "balanced", "label": "Balanced", "tier": "hd", "steps": 40 },
+        { "id": "quality", "label": "Quality", "tier": "hd", "steps": 50 }
+      ],
+      "features": { "negativePrompt": true, "guidance2": false, "maxRefImages": 1, "seed": true },
+      "options": { "expandTimesteps": true }
+    },
+    {
+      "id": "wan22-t2v-a14b-q4",
+      "name": "Wan 2.2 T2V A14B (Q4)",
+      "family": "Wan 2.2",
+      "vendor": "Wan-AI · QuantStack",
+      "kind": "video",
+      "tasks": ["t2v"],
+      "adapter": "wan22",
+      "tier": "advanced",
+      "summary": "The 27B Mixture-of-Experts text-to-video flagship. A Q4 GGUF swaps experts in and out to fit in 16 GB, at the cost of speed. Needs at least 48 GB of system RAM.",
+      "license": { "name": "Apache-2.0", "commercial": true, "url": "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers" },
+      "gated": false,
+      "homepage": "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers",
+      "minSystemRamGb": 48,
+      "sources": [
+        {
+          "role": "base",
+          "repo": "Wan-AI/Wan2.2-T2V-A14B-Diffusers",
+          "allow": ["model_index.json", "scheduler/*", "text_encoder/*", "tokenizer/*", "vae/*", "transformer/config.json", "transformer_2/config.json"],
+          "sizeGb": 11.9
+        },
+        {
+          "role": "gguf",
+          "repo": "QuantStack/Wan2.2-T2V-A14B-GGUF",
+          "allow": ["HighNoise/Wan2.2-T2V-A14B-HighNoise-Q4_K_M.gguf", "LowNoise/Wan2.2-T2V-A14B-LowNoise-Q4_K_M.gguf"],
+          "sizeGb": 19.3
+        }
+      ],
+      "components": [
+        { "name": "text_encoder", "gb": 11.4, "role": "encoder" },
+        { "name": "transformer", "gb": 9.7, "role": "denoiser", "quantized": true },
+        { "name": "transformer_2", "gb": 9.7, "role": "denoiser", "quantized": true, "exclusiveWith": "transformer" },
+        { "name": "vae", "gb": 0.5, "role": "vae" }
+      ],
+      "activation": { "baseGb": 0.8, "gbPerKiloToken": 0.09, "patch": 16, "vaeDecodeGb": 5.0, "vaeDecodeTiledGb": 1.8 },
+      "video": { "fps": 16, "temporalCompression": 4, "maxFramesPerSegment": 81, "maxSeconds": 5.0625, "chainable": false },
+      "constraints": { "multiple": 16, "minSide": 256, "maxSide": 1280, "minSteps": 1, "maxSteps": 80, "minGuidance": 0, "maxGuidance": 15 },
+      "tiers": [
+        { "id": "draft", "label": "480p", "pixels": 399360 },
+        { "id": "hd", "label": "720p", "pixels": 921600 }
+      ],
+      "defaults": {
+        "tier": "draft",
+        "aspect": "16:9",
+        "steps": 40,
+        "guidance": 4.0,
+        "guidance2": 3.0,
+        "seconds": 5.0,
+        "negativePrompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+      },
+      "presets": [
+        { "id": "draft", "label": "Draft", "tier": "draft", "steps": 24 },
+        { "id": "balanced", "label": "Balanced", "tier": "draft", "steps": 40 },
+        { "id": "quality", "label": "Quality", "tier": "hd", "steps": 40 }
+      ],
+      "features": { "negativePrompt": true, "guidance2": true, "maxRefImages": 0, "seed": true },
+      "options": {
+        "boundaryRatio": 0.875,
+        "ggufHigh": "HighNoise/Wan2.2-T2V-A14B-HighNoise-Q4_K_M.gguf",
+        "ggufLow": "LowNoise/Wan2.2-T2V-A14B-LowNoise-Q4_K_M.gguf"
+      }
+    },
+    {
+      "id": "wan22-i2v-a14b-q4",
+      "name": "Wan 2.2 I2V A14B (Q4)",
+      "family": "Wan 2.2",
+      "vendor": "Wan-AI · QuantStack",
+      "kind": "video",
+      "tasks": ["i2v"],
+      "adapter": "wan22",
+      "tier": "advanced",
+      "summary": "The MoE image-to-video flagship. It animates a still image with strong motion and identity fidelity, and can chain segments for longer shots.",
+      "license": { "name": "Apache-2.0", "commercial": true, "url": "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers" },
+      "gated": false,
+      "homepage": "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+      "minSystemRamGb": 48,
+      "sources": [
+        {
+          "role": "base",
+          "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+          "allow": ["model_index.json", "scheduler/*", "text_encoder/*", "tokenizer/*", "vae/*", "transformer/config.json", "transformer_2/config.json"],
+          "sizeGb": 11.9
+        },
+        {
+          "role": "gguf",
+          "repo": "QuantStack/Wan2.2-I2V-A14B-GGUF",
+          "allow": ["HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf", "LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf"],
+          "sizeGb": 19.3
+        }
+      ],
+      "components": [
+        { "name": "text_encoder", "gb": 11.4, "role": "encoder" },
+        { "name": "transformer", "gb": 9.7, "role": "denoiser", "quantized": true },
+        { "name": "transformer_2", "gb": 9.7, "role": "denoiser", "quantized": true, "exclusiveWith": "transformer" },
+        { "name": "vae", "gb": 0.5, "role": "vae" }
+      ],
+      "activation": { "baseGb": 0.8, "gbPerKiloToken": 0.09, "patch": 16, "vaeDecodeGb": 5.0, "vaeDecodeTiledGb": 1.8 },
+      "video": { "fps": 16, "temporalCompression": 4, "maxFramesPerSegment": 81, "maxSeconds": 60, "chainable": true },
+      "constraints": { "multiple": 16, "minSide": 256, "maxSide": 1280, "minSteps": 1, "maxSteps": 80, "minGuidance": 0, "maxGuidance": 15 },
+      "tiers": [
+        { "id": "draft", "label": "480p", "pixels": 399360 },
+        { "id": "hd", "label": "720p", "pixels": 921600 }
+      ],
+      "defaults": {
+        "tier": "draft",
+        "aspect": "16:9",
+        "steps": 40,
+        "guidance": 3.5,
+        "guidance2": 3.5,
+        "seconds": 5.0,
+        "negativePrompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+      },
+      "presets": [
+        { "id": "draft", "label": "Draft", "tier": "draft", "steps": 24 },
+        { "id": "balanced", "label": "Balanced", "tier": "draft", "steps": 40 },
+        { "id": "quality", "label": "Quality", "tier": "hd", "steps": 40 }
+      ],
+      "features": { "negativePrompt": true, "guidance2": true, "maxRefImages": 1, "seed": true },
+      "options": {
+        "boundaryRatio": 0.9,
+        "ggufHigh": "HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf",
+        "ggufLow": "LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf"
+      }
+    },
+    {
+      "id": "ltx25",
+      "name": "LTX-2.5",
+      "family": "LTX-2",
+      "vendor": "Lightricks",
+      "kind": "video",
+      "tasks": ["t2v", "i2v"],
+      "adapter": "ltx2",
+      "tier": "advanced",
+      "summary": "Native 1080p with synchronized audio. Renders a half-resolution draft, upscales the latents ×2, then refines. The 19B transformer streams in FP8 to fit in 16 GB.",
+      "license": { "name": "LTX-2 Community (free < $10M revenue)", "commercial": true, "url": "https://huggingface.co/Lightricks/LTX-2.5-Diffusers" },
+      "gated": true,
+      "homepage": "https://huggingface.co/Lightricks/LTX-2.5-Diffusers",
+      "minSystemRamGb": 48,
+      "sources": [
+        {
+          "role": "base",
+          "repo": "Lightricks/LTX-2.5-Diffusers",
+          "allow": [
+            "model_index.json",
+            "scheduler/*",
+            "vae/*",
+            "audio_vae/*",
+            "text_encoder/*",
+            "tokenizer/*",
+            "connectors/*",
+            "transformer/*",
+            "vocoder/*",
+            "processor/*",
+            "duration_head/*",
+            "latent_upsampler/*"
+          ],
+          "sizeGb": 72.0
+        }
+      ],
+      "components": [
+        { "name": "text_encoder", "gb": 24.0, "role": "encoder" },
+        { "name": "transformer", "gb": 38.0, "role": "denoiser" },
+        { "name": "vae", "gb": 2.5, "role": "vae" }
+      ],
+      "activation": { "baseGb": 1.0, "gbPerKiloToken": 0.09, "patch": 32, "vaeDecodeGb": 9.0, "vaeDecodeTiledGb": 3.0 },
+      "video": { "fps": 24, "temporalCompression": 8, "maxFramesPerSegment": 121, "maxSeconds": 60, "chainable": true },
+      "constraints": { "multiple": 64, "minSide": 256, "maxSide": 1920, "minSteps": 8, "maxSteps": 8, "minGuidance": 1, "maxGuidance": 1 },
+      "tiers": [
+        { "id": "hd", "label": "720p", "pixels": 901120 },
+        { "id": "fhd", "label": "1080p", "pixels": 2088960 }
+      ],
+      "defaults": { "tier": "fhd", "aspect": "16:9", "steps": 8, "guidance": 1.0, "seconds": 5.0 },
+      "presets": [
+        { "id": "draft", "label": "720p", "tier": "hd", "steps": 8 },
+        { "id": "full", "label": "1080p", "tier": "fhd", "steps": 8 }
+      ],
+      "features": { "negativePrompt": false, "guidance2": false, "maxRefImages": 1, "seed": true, "audio": true, "fixedSchedule": true },
+      "options": { "twoStage": true, "stage1Steps": 8, "stage2Steps": 3 }
+    },
+    {
+      "id": "flux2-klein-4b",
+      "name": "FLUX.2 [klein] 4B",
+      "family": "FLUX.2",
+      "vendor": "Black Forest Labs",
+      "kind": "image",
+      "tasks": ["t2i", "edit"],
+      "adapter": "flux2",
+      "tier": "recommended",
+      "summary": "Sub-second-class distilled image model. Handles text-to-image and multi-reference editing in one model. Apache-2.0.",
+      "license": { "name": "Apache-2.0", "commercial": true, "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B" },
+      "gated": false,
+      "homepage": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "black-forest-labs/FLUX.2-klein-4B",
+          "allow": ["model_index.json", "scheduler/*", "text_encoder/*", "tokenizer/*", "transformer/*", "vae/*"],
+          "sizeGb": 16.0
+        }
+      ],
+      "components": [
+        { "name": "text_encoder", "gb": 8.0, "role": "encoder" },
+        { "name": "transformer", "gb": 7.8, "role": "denoiser" },
+        { "name": "vae", "gb": 0.2, "role": "vae" }
+      ],
+      "activation": { "baseGb": 0.5, "gbPerKiloToken": 0.16, "patch": 16, "vaeDecodeGb": 1.6, "vaeDecodeTiledGb": 0.8 },
+      "constraints": { "multiple": 16, "minSide": 256, "maxSide": 2048, "minSteps": 1, "maxSteps": 50, "minGuidance": 0, "maxGuidance": 10 },
+      "tiers": [
+        { "id": "draft", "label": "0.5 MP", "pixels": 524288 },
+        { "id": "standard", "label": "1 MP", "pixels": 1048576 },
+        { "id": "high", "label": "2 MP", "pixels": 2097152 },
+        { "id": "ultra", "label": "4 MP", "pixels": 4194304 }
+      ],
+      "defaults": { "tier": "standard", "aspect": "1:1", "steps": 4, "guidance": 1.0, "count": 1 },
+      "presets": [
+        { "id": "draft", "label": "Draft", "tier": "draft", "steps": 4 },
+        { "id": "balanced", "label": "Balanced", "tier": "standard", "steps": 4 },
+        { "id": "quality", "label": "Quality", "tier": "high", "steps": 8 }
+      ],
+      "features": { "negativePrompt": false, "guidance2": false, "maxRefImages": 4, "seed": true },
+      "options": {}
+    },
+    {
+      "id": "flux2-klein-9b",
+      "name": "FLUX.2 [klein] 9B",
+      "family": "FLUX.2",
+      "vendor": "Black Forest Labs",
+      "kind": "image",
+      "tasks": ["t2i", "edit"],
+      "adapter": "flux2",
+      "tier": "advanced",
+      "summary": "Larger klein model with noticeably better detail and prompt adherence. Streams its weights with FP8 storage to fit in 16 GB. Non-commercial license.",
+      "license": { "name": "FLUX Non-Commercial", "commercial": false, "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-9B" },
+      "gated": true,
+      "homepage": "https://huggingface.co/black-forest-labs/FLUX.2-klein-9B",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "black-forest-labs/FLUX.2-klein-9B",
+          "allow": ["model_index.json", "scheduler/*", "text_encoder/*", "tokenizer/*", "transformer/*", "vae/*"],
+          "sizeGb": 34.6
+        }
+      ],
+      "components": [
+        { "name": "text_encoder", "gb": 16.4, "role": "encoder" },
+        { "name": "transformer", "gb": 18.2, "role": "denoiser" },
+        { "name": "vae", "gb": 0.2, "role": "vae" }
+      ],
+      "activation": { "baseGb": 0.6, "gbPerKiloToken": 0.2, "patch": 16, "vaeDecodeGb": 1.6, "vaeDecodeTiledGb": 0.8 },
+      "constraints": { "multiple": 16, "minSide": 256, "maxSide": 2048, "minSteps": 1, "maxSteps": 50, "minGuidance": 0, "maxGuidance": 10 },
+      "tiers": [
+        { "id": "draft", "label": "0.5 MP", "pixels": 524288 },
+        { "id": "standard", "label": "1 MP", "pixels": 1048576 },
+        { "id": "high", "label": "2 MP", "pixels": 2097152 }
+      ],
+      "defaults": { "tier": "standard", "aspect": "1:1", "steps": 4, "guidance": 1.0, "count": 1 },
+      "presets": [
+        { "id": "draft", "label": "Draft", "tier": "draft", "steps": 4 },
+        { "id": "balanced", "label": "Balanced", "tier": "standard", "steps": 4 },
+        { "id": "quality", "label": "Quality", "tier": "high", "steps": 8 }
+      ],
+      "features": { "negativePrompt": false, "guidance2": false, "maxRefImages": 4, "seed": true },
+      "options": {}
+    },
+    {
+      "id": "flux3-image-klein",
+      "name": "FLUX.3 Image [klein]",
+      "family": "FLUX.3",
+      "vendor": "Black Forest Labs",
+      "kind": "image",
+      "tasks": ["t2i", "edit"],
+      "adapter": "flux3",
+      "tier": "experimental",
+      "summary": "BFL's newest open model (Oct 2026): a 5.6B transformer with a Qwen3-VL encoder, up to 10 references and strong typography. Works best with long, detailed prompts.",
+      "license": { "name": "FLUX Kommunity License v1.0", "commercial": false, "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein" },
+      "gated": true,
+      "homepage": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "black-forest-labs/flux-3-image-klein",
+          "ignore": ["variants/*", "*.jpg", "assets/*"],
+          "sizeGb": 31.0
+        }
+      ],
+      "components": [
+        { "name": "text_encoder", "gb": 8.9, "role": "encoder" },
+        { "name": "transformer", "gb": 11.2, "role": "denoiser" },
+        { "name": "vae", "gb": 0.4, "role": "vae" }
+      ],
+      "activation": { "baseGb": 0.7, "gbPerKiloToken": 0.22, "patch": 16, "vaeDecodeGb": 1.8, "vaeDecodeTiledGb": 0.9 },
+      "constraints": { "multiple": 16, "minSide": 256, "maxSide": 2048, "minSteps": 1, "maxSteps": 60, "minGuidance": 0, "maxGuidance": 10 },
+      "tiers": [
+        { "id": "draft", "label": "0.5 MP", "pixels": 524288 },
+        { "id": "standard", "label": "1 MP", "pixels": 1048576 },
+        { "id": "high", "label": "2 MP", "pixels": 2097152 }
+      ],
+      "defaults": { "tier": "standard", "aspect": "1:1", "steps": 16, "guidance": 1.0, "count": 1 },
+      "presets": [
+        { "id": "draft", "label": "Draft", "tier": "draft", "steps": 10 },
+        { "id": "balanced", "label": "Balanced", "tier": "standard", "steps": 16 },
+        { "id": "quality", "label": "Quality", "tier": "high", "steps": 24 }
+      ],
+      "features": { "negativePrompt": false, "guidance2": false, "maxRefImages": 10, "seed": true },
+      "options": {}
+    },
+    {
+      "id": "acestep15-xl-turbo",
+      "name": "ACE-Step 1.5 XL Turbo",
+      "family": "ACE-Step",
+      "vendor": "ACE Studio · StepFun",
+      "kind": "audio",
+      "tasks": ["t2m", "repaint"],
+      "adapter": "acestep",
+      "tier": "recommended",
+      "summary": "Full songs with sung lyrics in 8 steps at 48 kHz stereo. Set BPM, key, time signature and vocal language, and repaint any section. MIT licensed.",
+      "license": { "name": "MIT", "commercial": true, "url": "https://huggingface.co/ACE-Step/acestep-v15-xl-turbo-diffusers" },
+      "gated": false,
+      "homepage": "https://huggingface.co/ACE-Step/acestep-v15-xl-turbo-diffusers",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "ACE-Step/acestep-v15-xl-turbo-diffusers",
+          "allow": ["model_index.json", "silence_latent.pt", "scheduler/*", "text_encoder/*", "tokenizer/*", "transformer/*", "condition_encoder/*", "vae/*"],
+          "sizeGb": 11.1
+        }
+      ],
+      "components": [
+        { "name": "text_encoder", "gb": 1.2, "role": "encoder" },
+        { "name": "condition_encoder", "gb": 1.2, "role": "encoder" },
+        { "name": "transformer", "gb": 8.4, "role": "denoiser" },
+        { "name": "vae", "gb": 0.35, "role": "vae" }
+      ],
+      "activation": { "baseGb": 0.8, "gbPerKiloToken": 0.06, "patch": 1, "vaeDecodeGb": 1.2, "vaeDecodeTiledGb": 0.6 },
+      "audio": { "sampleRate": 48000, "channels": 2, "minSeconds": 10, "maxSeconds": 600, "defaultSeconds": 60, "latentRate": 25 },
+      "constraints": { "multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 4, "maxSteps": 20, "minGuidance": 1, "maxGuidance": 1 },
+      "tiers": [{ "id": "std", "label": "48 kHz stereo", "pixels": 1 }],
+      "defaults": { "tier": "std", "aspect": "1:1", "steps": 8, "guidance": 1.0, "seconds": 60 },
+      "presets": [],
+      "features": { "negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": true, "nativeMusicControls": true, "shift": true, "cfgInterval": false },
+      "options": { "shift": 3.0 }
+    },
+    {
+      "id": "acestep15-xl-sft",
+      "name": "ACE-Step 1.5 XL SFT",
+      "family": "ACE-Step",
+      "vendor": "ACE Studio · StepFun",
+      "kind": "audio",
+      "tasks": ["t2m", "cover", "repaint"],
+      "adapter": "acestep",
+      "tier": "advanced",
+      "summary": "The full-quality ACE-Step: 50-step sampling with real (APG) guidance and CFG-interval control. Also covers an existing track in a new style or with new lyrics. MIT licensed.",
+      "license": { "name": "MIT", "commercial": true, "url": "https://huggingface.co/ACE-Step/acestep-v15-xl-sft-diffusers" },
+      "gated": false,
+      "homepage": "https://huggingface.co/ACE-Step/acestep-v15-xl-sft-diffusers",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "ACE-Step/acestep-v15-xl-sft-diffusers",
+          "allow": ["model_index.json", "silence_latent.pt", "scheduler/*", "text_encoder/*", "tokenizer/*", "transformer/*", "condition_encoder/*", "vae/*", "audio_tokenizer/*", "audio_token_detokenizer/*"],
+          "sizeGb": 11.5
+        }
+      ],
+      "components": [
+        { "name": "text_encoder", "gb": 1.2, "role": "encoder" },
+        { "name": "condition_encoder", "gb": 1.2, "role": "encoder" },
+        { "name": "transformer", "gb": 8.4, "role": "denoiser" },
+        { "name": "vae", "gb": 0.8, "role": "vae" }
+      ],
+      "activation": { "baseGb": 0.9, "gbPerKiloToken": 0.1, "patch": 1, "vaeDecodeGb": 1.2, "vaeDecodeTiledGb": 0.6 },
+      "audio": { "sampleRate": 48000, "channels": 2, "minSeconds": 10, "maxSeconds": 600, "defaultSeconds": 60, "latentRate": 25 },
+      "constraints": { "multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 10, "maxSteps": 100, "minGuidance": 1, "maxGuidance": 15 },
+      "tiers": [{ "id": "std", "label": "48 kHz stereo", "pixels": 1 }],
+      "defaults": { "tier": "std", "aspect": "1:1", "steps": 50, "guidance": 7.0, "seconds": 60 },
+      "presets": [],
+      "features": { "negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": true, "nativeMusicControls": true, "shift": true, "cfgInterval": true },
+      "options": { "shift": 3.0 }
+    },
+    {
+      "id": "minimax-music3",
+      "name": "MiniMax Music 3",
+      "family": "MiniMax Music",
+      "vendor": "MiniMax",
+      "kind": "audio",
+      "tasks": ["t2m"],
+      "adapter": "minimax_music3",
+      "tier": "advanced",
+      "summary": "Complete songs up to five minutes with long-range structure and expressive vocals. An 8B planner LLM drives flow-matching synthesis at 32 kHz stereo; the LLM streams from system RAM to fit in 16 GB.",
+      "license": { "name": "MiniMax-Music3 Community (credit required, ≤ $20M revenue)", "commercial": true, "url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE" },
+      "gated": false,
+      "homepage": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
+      "minSystemRamGb": 32,
+      "sources": [
+        {
+          "role": "base",
+          "repo": "MiniMaxAI/MiniMax-Music3",
+          "allow": ["modular_model_index.json", "config.json", "condition_encoder/*", "language_model/*", "rvq_depth_decoder/*", "scheduler/*", "tokenizer/*", "transformer/*", "vocoder/*"],
+          "sizeGb": 28.6
+        }
+      ],
+      "components": [
+        { "name": "condition_encoder", "gb": 0.1, "role": "encoder" },
+        { "name": "language_model", "gb": 17.2, "role": "denoiser" },
+        { "name": "rvq_depth_decoder", "gb": 1.3, "role": "denoiser" },
+        { "name": "transformer", "gb": 4.9, "role": "denoiser" },
+        { "name": "vocoder", "gb": 0.22, "role": "vae" }
+      ],
+      "activation": { "baseGb": 1.5, "gbPerKiloToken": 0.2, "patch": 1, "vaeDecodeGb": 0.8, "vaeDecodeTiledGb": 0.8 },
+      "audio": { "sampleRate": 32000, "channels": 2, "minSeconds": 10, "maxSeconds": 300, "defaultSeconds": 90, "latentRate": 25 },
+      "allowedLevels": ["groupOffload"],
+      "noFp8": true,
+      "constraints": { "multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 10, "maxSteps": 60, "minGuidance": 1, "maxGuidance": 1 },
+      "tiers": [{ "id": "std", "label": "32 kHz stereo", "pixels": 1 }],
+      "defaults": { "tier": "std", "aspect": "1:1", "steps": 30, "guidance": 1.0, "seconds": 90 },
+      "presets": [],
+      "features": { "negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": true, "nativeMusicControls": false, "shift": false, "cfgInterval": false },
+      "options": {}
+    },
+    {
+      "id": "kokoro-82m",
+      "name": "Kokoro 82M",
+      "family": "Kokoro",
+      "vendor": "Hexgrad · Speaches AI",
+      "kind": "audio",
+      "tasks": ["tts"],
+      "adapter": "kokoro",
+      "tier": "recommended",
+      "summary": "English narration with 28 voices, US and UK pronunciation, and adjustable pace. Runs locally on the CPU via ONNX.",
+      "license": {"name": "Apache-2.0 (base weights)", "commercial": true, "url": "https://huggingface.co/hexgrad/Kokoro-82M"},
+      "gated": false,
+      "homepage": "https://huggingface.co/speaches-ai/Kokoro-82M-v1.0-ONNX",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "speaches-ai/Kokoro-82M-v1.0-ONNX",
+          "revision": "dc196c76d64fed9203906231372bcb98135815df",
+          "allow": [
+            "model.onnx",
+            "voices.bin"
+          ],
+          "sizeGb": 0.354
+        }
+      ],
+      "components": [{"name": "voice", "gb": 0.35, "role": "denoiser"}],
+      "activation": {"baseGb": 0.15, "gbPerKiloToken": 0.002, "patch": 1, "vaeDecodeGb": 0.12, "vaeDecodeTiledGb": 0.12},
+      "noFp8": true,
+      "audio": {"sampleRate": 24000, "channels": 1, "minSeconds": 0.1, "maxSeconds": 600, "defaultSeconds": 8, "latentRate": 1},
+      "allowedLevels": ["resident"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 1, "maxSteps": 1, "minGuidance": 1, "maxGuidance": 1},
+      "tiers": [{"id": "std", "label": "24 kHz mono", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 1, "guidance": 1, "seconds": 8},
+      "presets": [],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": false, "lyrics": false, "nativeMusicControls": false},
+      "options": {
+        "cpuOnly": true,
+        "speakers": [
+          "Heart",
+          "Bella",
+          "Alloy",
+          "Aoede",
+          "Jessica",
+          "Kore",
+          "Nicole",
+          "Nova",
+          "River",
+          "Sarah",
+          "Sky",
+          "Adam",
+          "Echo",
+          "Eric",
+          "Fenrir",
+          "Liam",
+          "Michael",
+          "Onyx",
+          "Puck",
+          "Santa",
+          "Alice",
+          "Emma",
+          "Isabella",
+          "Lily",
+          "Daniel",
+          "Fable",
+          "George",
+          "Lewis"
+        ],
+        "speakerIds": {
+          "Heart": "af_heart",
+          "Bella": "af_bella",
+          "Alloy": "af_alloy",
+          "Aoede": "af_aoede",
+          "Jessica": "af_jessica",
+          "Kore": "af_kore",
+          "Nicole": "af_nicole",
+          "Nova": "af_nova",
+          "River": "af_river",
+          "Sarah": "af_sarah",
+          "Sky": "af_sky",
+          "Adam": "am_adam",
+          "Echo": "am_echo",
+          "Eric": "am_eric",
+          "Fenrir": "am_fenrir",
+          "Liam": "am_liam",
+          "Michael": "am_michael",
+          "Onyx": "am_onyx",
+          "Puck": "am_puck",
+          "Santa": "am_santa",
+          "Alice": "bf_alice",
+          "Emma": "bf_emma",
+          "Isabella": "bf_isabella",
+          "Lily": "bf_lily",
+          "Daniel": "bm_daniel",
+          "Fable": "bm_fable",
+          "George": "bm_george",
+          "Lewis": "bm_lewis"
+        },
+        "languages": [
+          "en-us",
+          "en-gb"
+        ],
+        "maxTextChars": 2000
+      }
+    },
+    {
+      "id": "mms-tts-eng",
+      "name": "MMS · English",
+      "family": "MMS",
+      "vendor": "Meta",
+      "kind": "audio",
+      "tasks": ["tts"],
+      "adapter": "vits",
+      "tier": "standard",
+      "summary": "Compact English speech synthesis with a single native voice, variable pace and seeded prosody. Write numbers as words.",
+      "license": {"name": "CC BY-NC 4.0", "commercial": false, "url": "https://huggingface.co/facebook/mms-tts-eng"},
+      "gated": false,
+      "homepage": "https://huggingface.co/facebook/mms-tts-eng",
+      "sources": [{"role": "base", "repo": "facebook/mms-tts-eng", "revision": "c71de0fe7204c83f1c10820a7d696d0b450048ba", "allow": ["*.json", "model.safetensors"], "sizeGb": 0.145}],
+      "components": [{"name": "vits", "gb": 0.16, "role": "denoiser"}],
+      "activation": {"baseGb": 0.35, "gbPerKiloToken": 0.002, "patch": 1, "vaeDecodeGb": 0.12, "vaeDecodeTiledGb": 0.12},
+      "noFp8": true,
+      "audio": {"sampleRate": 16000, "channels": 1, "minSeconds": 0.1, "maxSeconds": 600, "defaultSeconds": 8, "latentRate": 1},
+      "allowedLevels": ["resident"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 1, "maxSteps": 1, "minGuidance": 1, "maxGuidance": 1},
+      "tiers": [{"id": "std", "label": "16 kHz mono", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 1, "guidance": 1, "seconds": 8},
+      "presets": [],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {"speakers": ["English"], "languages": ["en"], "maxTextChars": 2000}
+    },
+    {
+      "id": "mms-tts-deu",
+      "name": "MMS · German",
+      "family": "MMS",
+      "vendor": "Meta",
+      "kind": "audio",
+      "tasks": ["tts"],
+      "adapter": "vits",
+      "tier": "standard",
+      "summary": "Compact German speech synthesis with a single native voice, variable pace and seeded prosody. Write numbers as words.",
+      "license": {"name": "CC BY-NC 4.0", "commercial": false, "url": "https://huggingface.co/facebook/mms-tts-deu"},
+      "gated": false,
+      "homepage": "https://huggingface.co/facebook/mms-tts-deu",
+      "sources": [{"role": "base", "repo": "facebook/mms-tts-deu", "revision": "5cbe521869fcf9da4b2b3e85d7810e3005a121dc", "allow": ["*.json", "model.safetensors"], "sizeGb": 0.145}],
+      "components": [{"name": "vits", "gb": 0.16, "role": "denoiser"}],
+      "activation": {"baseGb": 0.35, "gbPerKiloToken": 0.002, "patch": 1, "vaeDecodeGb": 0.12, "vaeDecodeTiledGb": 0.12},
+      "noFp8": true,
+      "audio": {"sampleRate": 16000, "channels": 1, "minSeconds": 0.1, "maxSeconds": 600, "defaultSeconds": 8, "latentRate": 1},
+      "allowedLevels": ["resident"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 1, "maxSteps": 1, "minGuidance": 1, "maxGuidance": 1},
+      "tiers": [{"id": "std", "label": "16 kHz mono", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 1, "guidance": 1, "seconds": 8},
+      "presets": [],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {"speakers": ["German"], "languages": ["de"], "maxTextChars": 2000}
+    },
+    {
+      "id": "mms-tts-fra",
+      "name": "MMS · French",
+      "family": "MMS",
+      "vendor": "Meta",
+      "kind": "audio",
+      "tasks": ["tts"],
+      "adapter": "vits",
+      "tier": "standard",
+      "summary": "Compact French speech synthesis with a single native voice, variable pace and seeded prosody. Write numbers as words.",
+      "license": {"name": "CC BY-NC 4.0", "commercial": false, "url": "https://huggingface.co/facebook/mms-tts-fra"},
+      "gated": false,
+      "homepage": "https://huggingface.co/facebook/mms-tts-fra",
+      "sources": [{"role": "base", "repo": "facebook/mms-tts-fra", "revision": "5806d92d6247218c0e81e5f1a7462f6f636f70a2", "allow": ["*.json", "model.safetensors"], "sizeGb": 0.145}],
+      "components": [{"name": "vits", "gb": 0.16, "role": "denoiser"}],
+      "activation": {"baseGb": 0.35, "gbPerKiloToken": 0.002, "patch": 1, "vaeDecodeGb": 0.12, "vaeDecodeTiledGb": 0.12},
+      "noFp8": true,
+      "audio": {"sampleRate": 16000, "channels": 1, "minSeconds": 0.1, "maxSeconds": 600, "defaultSeconds": 8, "latentRate": 1},
+      "allowedLevels": ["resident"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 1, "maxSteps": 1, "minGuidance": 1, "maxGuidance": 1},
+      "tiers": [{"id": "std", "label": "16 kHz mono", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 1, "guidance": 1, "seconds": 8},
+      "presets": [],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {"speakers": ["French"], "languages": ["fr"], "maxTextChars": 2000}
+    },
+    {
+      "id": "mms-tts-spa",
+      "name": "MMS · Spanish",
+      "family": "MMS",
+      "vendor": "Meta",
+      "kind": "audio",
+      "tasks": ["tts"],
+      "adapter": "vits",
+      "tier": "standard",
+      "summary": "Compact Spanish speech synthesis with a single native voice, variable pace and seeded prosody. Write numbers as words.",
+      "license": {"name": "CC BY-NC 4.0", "commercial": false, "url": "https://huggingface.co/facebook/mms-tts-spa"},
+      "gated": false,
+      "homepage": "https://huggingface.co/facebook/mms-tts-spa",
+      "sources": [{"role": "base", "repo": "facebook/mms-tts-spa", "revision": "833b96c0278c85cf09776d565ba8f1cb2819f7ec", "allow": ["*.json", "model.safetensors"], "sizeGb": 0.145}],
+      "components": [{"name": "vits", "gb": 0.16, "role": "denoiser"}],
+      "activation": {"baseGb": 0.35, "gbPerKiloToken": 0.002, "patch": 1, "vaeDecodeGb": 0.12, "vaeDecodeTiledGb": 0.12},
+      "noFp8": true,
+      "audio": {"sampleRate": 16000, "channels": 1, "minSeconds": 0.1, "maxSeconds": 600, "defaultSeconds": 8, "latentRate": 1},
+      "allowedLevels": ["resident"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 1, "maxSteps": 1, "minGuidance": 1, "maxGuidance": 1},
+      "tiers": [{"id": "std", "label": "16 kHz mono", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 1, "guidance": 1, "seconds": 8},
+      "presets": [],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {"speakers": ["Spanish"], "languages": ["es"], "maxTextChars": 2000}
+    },
+    {
+      "id": "mms-tts-por",
+      "name": "MMS · Portuguese",
+      "family": "MMS",
+      "vendor": "Meta",
+      "kind": "audio",
+      "tasks": ["tts"],
+      "adapter": "vits",
+      "tier": "standard",
+      "summary": "Compact Portuguese speech synthesis with a single native voice, variable pace and seeded prosody. Write numbers as words.",
+      "license": {"name": "CC BY-NC 4.0", "commercial": false, "url": "https://huggingface.co/facebook/mms-tts-por"},
+      "gated": false,
+      "homepage": "https://huggingface.co/facebook/mms-tts-por",
+      "sources": [{"role": "base", "repo": "facebook/mms-tts-por", "revision": "7908d3953d285b6da2582b5105448b6e56e70e82", "allow": ["*.json", "model.safetensors"], "sizeGb": 0.145}],
+      "components": [{"name": "vits", "gb": 0.16, "role": "denoiser"}],
+      "activation": {"baseGb": 0.35, "gbPerKiloToken": 0.002, "patch": 1, "vaeDecodeGb": 0.12, "vaeDecodeTiledGb": 0.12},
+      "noFp8": true,
+      "audio": {"sampleRate": 16000, "channels": 1, "minSeconds": 0.1, "maxSeconds": 600, "defaultSeconds": 8, "latentRate": 1},
+      "allowedLevels": ["resident"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 1, "maxSteps": 1, "minGuidance": 1, "maxGuidance": 1},
+      "tiers": [{"id": "std", "label": "16 kHz mono", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 1, "guidance": 1, "seconds": 8},
+      "presets": [],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {"speakers": ["Portuguese"], "languages": ["pt"], "maxTextChars": 2000}
+    },
+    {
+      "id": "mms-tts-nld",
+      "name": "MMS · Dutch",
+      "family": "MMS",
+      "vendor": "Meta",
+      "kind": "audio",
+      "tasks": ["tts"],
+      "adapter": "vits",
+      "tier": "standard",
+      "summary": "Compact Dutch speech synthesis with a single native voice, variable pace and seeded prosody. Write numbers as words.",
+      "license": {"name": "CC BY-NC 4.0", "commercial": false, "url": "https://huggingface.co/facebook/mms-tts-nld"},
+      "gated": false,
+      "homepage": "https://huggingface.co/facebook/mms-tts-nld",
+      "sources": [{"role": "base", "repo": "facebook/mms-tts-nld", "revision": "7ef77f585e013777d4182caa14e0529a13e506e0", "allow": ["*.json", "model.safetensors"], "sizeGb": 0.145}],
+      "components": [{"name": "vits", "gb": 0.16, "role": "denoiser"}],
+      "activation": {"baseGb": 0.35, "gbPerKiloToken": 0.002, "patch": 1, "vaeDecodeGb": 0.12, "vaeDecodeTiledGb": 0.12},
+      "noFp8": true,
+      "audio": {"sampleRate": 16000, "channels": 1, "minSeconds": 0.1, "maxSeconds": 600, "defaultSeconds": 8, "latentRate": 1},
+      "allowedLevels": ["resident"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 1, "maxSteps": 1, "minGuidance": 1, "maxGuidance": 1},
+      "tiers": [{"id": "std", "label": "16 kHz mono", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 1, "guidance": 1, "seconds": 8},
+      "presets": [],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {"speakers": ["Dutch"], "languages": ["nl"], "maxTextChars": 2000}
+    },
+    {
+      "id": "mms-tts-pol",
+      "name": "MMS · Polish",
+      "family": "MMS",
+      "vendor": "Meta",
+      "kind": "audio",
+      "tasks": ["tts"],
+      "adapter": "vits",
+      "tier": "standard",
+      "summary": "Compact Polish speech synthesis with a single native voice, variable pace and seeded prosody. Write numbers as words.",
+      "license": {"name": "CC BY-NC 4.0", "commercial": false, "url": "https://huggingface.co/facebook/mms-tts-pol"},
+      "gated": false,
+      "homepage": "https://huggingface.co/facebook/mms-tts-pol",
+      "sources": [{"role": "base", "repo": "facebook/mms-tts-pol", "revision": "b04023500c0881dfdd88cb8879ca49920e571a6c", "allow": ["*.json", "model.safetensors"], "sizeGb": 0.145}],
+      "components": [{"name": "vits", "gb": 0.16, "role": "denoiser"}],
+      "activation": {"baseGb": 0.35, "gbPerKiloToken": 0.002, "patch": 1, "vaeDecodeGb": 0.12, "vaeDecodeTiledGb": 0.12},
+      "noFp8": true,
+      "audio": {"sampleRate": 16000, "channels": 1, "minSeconds": 0.1, "maxSeconds": 600, "defaultSeconds": 8, "latentRate": 1},
+      "allowedLevels": ["resident"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 1, "maxSteps": 1, "minGuidance": 1, "maxGuidance": 1},
+      "tiers": [{"id": "std", "label": "16 kHz mono", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 1, "guidance": 1, "seconds": 8},
+      "presets": [],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {"speakers": ["Polish"], "languages": ["pl"], "maxTextChars": 2000}
+    },
+    {
+      "id": "mms-tts-swe",
+      "name": "MMS · Swedish",
+      "family": "MMS",
+      "vendor": "Meta",
+      "kind": "audio",
+      "tasks": ["tts"],
+      "adapter": "vits",
+      "tier": "standard",
+      "summary": "Compact Swedish speech synthesis with a single native voice, variable pace and seeded prosody. Write numbers as words.",
+      "license": {"name": "CC BY-NC 4.0", "commercial": false, "url": "https://huggingface.co/facebook/mms-tts-swe"},
+      "gated": false,
+      "homepage": "https://huggingface.co/facebook/mms-tts-swe",
+      "sources": [{"role": "base", "repo": "facebook/mms-tts-swe", "revision": "62c98ce783f0a4c127d35300bca120dbdf03ad93", "allow": ["*.json", "model.safetensors"], "sizeGb": 0.145}],
+      "components": [{"name": "vits", "gb": 0.16, "role": "denoiser"}],
+      "activation": {"baseGb": 0.35, "gbPerKiloToken": 0.002, "patch": 1, "vaeDecodeGb": 0.12, "vaeDecodeTiledGb": 0.12},
+      "noFp8": true,
+      "audio": {"sampleRate": 16000, "channels": 1, "minSeconds": 0.1, "maxSeconds": 600, "defaultSeconds": 8, "latentRate": 1},
+      "allowedLevels": ["resident"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 1, "maxSteps": 1, "minGuidance": 1, "maxGuidance": 1},
+      "tiers": [{"id": "std", "label": "16 kHz mono", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 1, "guidance": 1, "seconds": 8},
+      "presets": [],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {"speakers": ["Swedish"], "languages": ["sv"], "maxTextChars": 2000}
+    },
+    {
+      "id": "mms-tts-tur",
+      "name": "MMS · Turkish",
+      "family": "MMS",
+      "vendor": "Meta",
+      "kind": "audio",
+      "tasks": ["tts"],
+      "adapter": "vits",
+      "tier": "standard",
+      "summary": "Compact Turkish speech synthesis with a single native voice, variable pace and seeded prosody. Write numbers as words.",
+      "license": {"name": "CC BY-NC 4.0", "commercial": false, "url": "https://huggingface.co/facebook/mms-tts-tur"},
+      "gated": false,
+      "homepage": "https://huggingface.co/facebook/mms-tts-tur",
+      "sources": [{"role": "base", "repo": "facebook/mms-tts-tur", "revision": "7e364479c307f06733ca865b0a5269e0209cf82d", "allow": ["*.json", "model.safetensors"], "sizeGb": 0.145}],
+      "components": [{"name": "vits", "gb": 0.16, "role": "denoiser"}],
+      "activation": {"baseGb": 0.35, "gbPerKiloToken": 0.002, "patch": 1, "vaeDecodeGb": 0.12, "vaeDecodeTiledGb": 0.12},
+      "noFp8": true,
+      "audio": {"sampleRate": 16000, "channels": 1, "minSeconds": 0.1, "maxSeconds": 600, "defaultSeconds": 8, "latentRate": 1},
+      "allowedLevels": ["resident"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 1, "maxSteps": 1, "minGuidance": 1, "maxGuidance": 1},
+      "tiers": [{"id": "std", "label": "16 kHz mono", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 1, "guidance": 1, "seconds": 8},
+      "presets": [],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {"speakers": ["Turkish"], "languages": ["tr"], "maxTextChars": 2000}
+    },
+    {
+      "id": "stable-audio-open",
+      "name": "Stable Audio Open 1.0",
+      "family": "Stable Audio",
+      "vendor": "Stability AI",
+      "kind": "audio",
+      "tasks": ["sfx"],
+      "adapter": "stable_audio",
+      "tier": "recommended",
+      "summary": "Stereo sound design, room tone, percussion and atmospheric textures up to 47 seconds at 44.1 kHz. Check community license eligibility.",
+      "license": {"name": "Stable Audio Community (conditional)", "commercial": true, "url": "https://huggingface.co/stabilityai/stable-audio-open-1.0"},
+      "gated": true,
+      "homepage": "https://huggingface.co/stabilityai/stable-audio-open-1.0",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "stabilityai/stable-audio-open-1.0",
+          "revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+          "allow": [
+            "model_index.json",
+            "tokenizer/*",
+            "scheduler/*",
+            "projection_model/*",
+            "text_encoder/*",
+            "transformer/*",
+            "vae/*"
+          ],
+          "sizeGb": 5.296
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 0.23, "role": "encoder"},
+        {"name": "transformer", "gb": 2.15, "role": "denoiser"},
+        {"name": "vae", "gb": 0.33, "role": "vae"}
+      ],
+      "activation": {"baseGb": 1.1, "gbPerKiloToken": 0.26, "patch": 1, "vaeDecodeGb": 1.3, "vaeDecodeTiledGb": 1.3},
+      "noFp8": true,
+      "audio": {"sampleRate": 44100, "channels": 2, "minSeconds": 1, "maxSeconds": 47, "defaultSeconds": 5, "latentRate": 22},
+      "allowedLevels": ["resident", "modelOffload", "sequential"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 5, "maxSteps": 200, "minGuidance": 1, "maxGuidance": 15},
+      "tiers": [{"id": "std", "label": "44.1 kHz stereo", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 100, "guidance": 7, "seconds": 5},
+      "presets": [],
+      "features": {"negativePrompt": true, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {}
+    },
+    {
+      "id": "audioldm2",
+      "name": "AudioLDM 2",
+      "family": "AudioLDM",
+      "vendor": "CVSSP · Surrey",
+      "kind": "audio",
+      "tasks": ["sfx"],
+      "adapter": "audioldm2",
+      "tier": "standard",
+      "summary": "General-purpose Foley, environmental sounds and individual events. A compact starting point for short effects.",
+      "license": {"name": "CC BY-NC-SA 4.0", "commercial": false, "url": "https://huggingface.co/cvssp/audioldm2"},
+      "gated": false,
+      "homepage": "https://huggingface.co/cvssp/audioldm2",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "cvssp/audioldm2",
+          "revision": "c8e7e189d324425c05c4c2f81214041ef4107983",
+          "allow": [
+            "model_index.json",
+            "tokenizer/*",
+            "tokenizer_2/*",
+            "scheduler/*",
+            "feature_extractor/*",
+            "*/config.json",
+            "*/generation_config.json",
+            "*/*.safetensors"
+          ],
+          "sizeGb": 4.481
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 0.39, "role": "encoder"},
+        {"name": "text_encoder_2", "gb": 0.69, "role": "encoder"},
+        {"name": "language_model", "gb": 0.25, "role": "encoder"},
+        {"name": "unet", "gb": 0.71, "role": "denoiser"},
+        {"name": "vae", "gb": 0.12, "role": "vae"},
+        {"name": "vocoder", "gb": 0.12, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.75, "gbPerKiloToken": 0.1, "patch": 1, "vaeDecodeGb": 0.45, "vaeDecodeTiledGb": 0.45},
+      "noFp8": true,
+      "audio": {"sampleRate": 16000, "channels": 1, "minSeconds": 1, "maxSeconds": 10, "defaultSeconds": 5, "latentRate": 100},
+      "allowedLevels": ["resident", "modelOffload", "sequential"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 5, "maxSteps": 200, "minGuidance": 1, "maxGuidance": 15},
+      "tiers": [{"id": "std", "label": "16 kHz mono", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 100, "guidance": 3.5, "seconds": 5},
+      "presets": [],
+      "features": {"negativePrompt": true, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {}
+    },
+    {
+      "id": "audioldm2-large",
+      "name": "AudioLDM 2 Large",
+      "family": "AudioLDM",
+      "vendor": "CVSSP · Surrey",
+      "kind": "audio",
+      "tasks": ["sfx"],
+      "adapter": "audioldm2",
+      "tier": "standard",
+      "summary": "A larger denoiser for layered scenes, detailed sound events and evolving ambience.",
+      "license": {"name": "CC BY-NC-SA 4.0", "commercial": false, "url": "https://huggingface.co/cvssp/audioldm2-large"},
+      "gated": false,
+      "homepage": "https://huggingface.co/cvssp/audioldm2-large",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "cvssp/audioldm2-large",
+          "revision": "4b0b875a9e0c5305dfc917da808584e50e1c7ed4",
+          "allow": [
+            "model_index.json",
+            "tokenizer/*",
+            "tokenizer_2/*",
+            "scheduler/*",
+            "feature_extractor/*",
+            "*/config.json",
+            "*/generation_config.json",
+            "*/*.safetensors"
+          ],
+          "sizeGb": 5.965
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 0.39, "role": "encoder"},
+        {"name": "text_encoder_2", "gb": 0.69, "role": "encoder"},
+        {"name": "language_model", "gb": 0.25, "role": "encoder"},
+        {"name": "unet", "gb": 1.45, "role": "denoiser"},
+        {"name": "vae", "gb": 0.12, "role": "vae"},
+        {"name": "vocoder", "gb": 0.12, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.75, "gbPerKiloToken": 0.1, "patch": 1, "vaeDecodeGb": 0.45, "vaeDecodeTiledGb": 0.45},
+      "noFp8": true,
+      "audio": {"sampleRate": 16000, "channels": 1, "minSeconds": 1, "maxSeconds": 10, "defaultSeconds": 5, "latentRate": 100},
+      "allowedLevels": ["resident", "modelOffload", "sequential"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 5, "maxSteps": 200, "minGuidance": 1, "maxGuidance": 15},
+      "tiers": [{"id": "std", "label": "16 kHz mono", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 100, "guidance": 3.5, "seconds": 5},
+      "presets": [],
+      "features": {"negativePrompt": true, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {}
+    },
+    {
+      "id": "audioldm-m",
+      "name": "AudioLDM Medium",
+      "family": "AudioLDM",
+      "vendor": "CVSSP · Surrey",
+      "kind": "audio",
+      "tasks": ["sfx"],
+      "adapter": "audioldm",
+      "tier": "standard",
+      "summary": "Short Foley and sound sketches with a small CLAP text encoder. Lower memory use for quick iteration.",
+      "license": {"name": "CC BY-NC-SA 4.0", "commercial": false, "url": "https://huggingface.co/cvssp/audioldm-m-full"},
+      "gated": false,
+      "homepage": "https://huggingface.co/cvssp/audioldm-m-full",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "cvssp/audioldm-m-full",
+          "revision": "af776f973dbb56a13f3713267131fc6dd972b405",
+          "allow": [
+            "model_index.json",
+            "tokenizer/*",
+            "tokenizer_2/*",
+            "scheduler/*",
+            "feature_extractor/*",
+            "*/config.json",
+            "*/generation_config.json",
+            "*/*.safetensors"
+          ],
+          "sizeGb": 2.611
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 0.26, "role": "encoder"},
+        {"name": "unet", "gb": 0.84, "role": "denoiser"},
+        {"name": "vae", "gb": 0.12, "role": "vae"},
+        {"name": "vocoder", "gb": 0.12, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.75, "gbPerKiloToken": 0.1, "patch": 1, "vaeDecodeGb": 0.45, "vaeDecodeTiledGb": 0.45},
+      "noFp8": true,
+      "audio": {"sampleRate": 16000, "channels": 1, "minSeconds": 1, "maxSeconds": 10, "defaultSeconds": 5, "latentRate": 100},
+      "allowedLevels": ["resident", "modelOffload", "sequential"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 5, "maxSteps": 200, "minGuidance": 1, "maxGuidance": 15},
+      "tiers": [{"id": "std", "label": "16 kHz mono", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 100, "guidance": 3.5, "seconds": 5},
+      "presets": [],
+      "features": {"negativePrompt": true, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {}
+    },
+    {
+      "id": "audioldm2-music",
+      "name": "AudioLDM 2 Music",
+      "family": "AudioLDM",
+      "vendor": "CVSSP · Surrey",
+      "kind": "audio",
+      "tasks": ["t2m"],
+      "adapter": "audioldm2",
+      "tier": "standard",
+      "summary": "Music-specialized diffusion for short instrumental stings, rhythmic textures and phrase-length sketches.",
+      "license": {"name": "CC BY-NC-SA 4.0", "commercial": false, "url": "https://huggingface.co/cvssp/audioldm2-music"},
+      "gated": false,
+      "homepage": "https://huggingface.co/cvssp/audioldm2-music",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "cvssp/audioldm2-music",
+          "revision": "0019cb0bd4d314accff72aee1c3abd6f22929ba5",
+          "allow": [
+            "model_index.json",
+            "tokenizer/*",
+            "tokenizer_2/*",
+            "scheduler/*",
+            "feature_extractor/*",
+            "*/config.json",
+            "*/generation_config.json",
+            "*/*.safetensors"
+          ],
+          "sizeGb": 4.481
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 0.39, "role": "encoder"},
+        {"name": "text_encoder_2", "gb": 0.69, "role": "encoder"},
+        {"name": "language_model", "gb": 0.25, "role": "encoder"},
+        {"name": "unet", "gb": 0.71, "role": "denoiser"},
+        {"name": "vae", "gb": 0.12, "role": "vae"},
+        {"name": "vocoder", "gb": 0.12, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.75, "gbPerKiloToken": 0.1, "patch": 1, "vaeDecodeGb": 0.45, "vaeDecodeTiledGb": 0.45},
+      "noFp8": true,
+      "audio": {"sampleRate": 16000, "channels": 1, "minSeconds": 1, "maxSeconds": 10, "defaultSeconds": 10, "latentRate": 100},
+      "allowedLevels": ["resident", "modelOffload", "sequential"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 5, "maxSteps": 200, "minGuidance": 1, "maxGuidance": 15},
+      "tiers": [{"id": "std", "label": "16 kHz mono", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 100, "guidance": 3.5, "seconds": 10},
+      "presets": [],
+      "features": {"negativePrompt": true, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {}
+    },
+    {
+      "id": "musicgen-small",
+      "name": "MusicGen Small",
+      "family": "MusicGen",
+      "vendor": "Meta",
+      "kind": "audio",
+      "tasks": ["t2m"],
+      "adapter": "musicgen",
+      "tier": "standard",
+      "summary": "Compact text-to-music model for mono melodies and short instrumental sketches up to 30 seconds.",
+      "license": {"name": "CC BY-NC 4.0", "commercial": false, "url": "https://huggingface.co/facebook/musicgen-small"},
+      "gated": false,
+      "homepage": "https://huggingface.co/facebook/musicgen-small",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "facebook/musicgen-small",
+          "revision": "4c8334b02c6ec4e8664a91979669a501ec497792",
+          "allow": [
+            "*.json",
+            "spiece.model",
+            "model.safetensors"
+          ],
+          "sizeGb": 2.368
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 0.23, "role": "encoder"},
+        {"name": "decoder", "gb": 0.87, "role": "denoiser"},
+        {"name": "audio_encoder", "gb": 0.13, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.65, "gbPerKiloToken": 0.5, "patch": 1, "vaeDecodeGb": 0.65, "vaeDecodeTiledGb": 0.65},
+      "noFp8": true,
+      "audio": {"sampleRate": 32000, "channels": 1, "minSeconds": 1, "maxSeconds": 30, "defaultSeconds": 15, "latentRate": 50},
+      "allowedLevels": ["resident"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 1, "maxSteps": 1, "minGuidance": 1, "maxGuidance": 10},
+      "tiers": [{"id": "std", "label": "32 kHz mono", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 1, "guidance": 3, "seconds": 15},
+      "presets": [],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {}
+    },
+    {
+      "id": "musicgen-stereo-small",
+      "name": "MusicGen Stereo Small",
+      "family": "MusicGen",
+      "vendor": "Meta",
+      "kind": "audio",
+      "tasks": ["t2m"],
+      "adapter": "musicgen",
+      "tier": "standard",
+      "summary": "Stereo instrumentals up to 30 seconds with low weight memory. Good for quick cues and loops.",
+      "license": {"name": "CC BY-NC 4.0", "commercial": false, "url": "https://huggingface.co/facebook/musicgen-stereo-small"},
+      "gated": false,
+      "homepage": "https://huggingface.co/facebook/musicgen-stereo-small",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "facebook/musicgen-stereo-small",
+          "revision": "3a110c0092820d470372c880c5ea06ce21a78ddd",
+          "allow": [
+            "*.json",
+            "spiece.model",
+            "model.safetensors"
+          ],
+          "sizeGb": 1.219
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 0.23, "role": "encoder"},
+        {"name": "decoder", "gb": 0.87, "role": "denoiser"},
+        {"name": "audio_encoder", "gb": 0.13, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.65, "gbPerKiloToken": 0.5, "patch": 1, "vaeDecodeGb": 0.65, "vaeDecodeTiledGb": 0.65},
+      "noFp8": true,
+      "audio": {"sampleRate": 32000, "channels": 2, "minSeconds": 1, "maxSeconds": 30, "defaultSeconds": 15, "latentRate": 50},
+      "allowedLevels": ["resident"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 1, "maxSteps": 1, "minGuidance": 1, "maxGuidance": 10},
+      "tiers": [{"id": "std", "label": "32 kHz stereo", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 1, "guidance": 3, "seconds": 15},
+      "presets": [],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {}
+    },
+    {
+      "id": "musicgen-stereo-medium",
+      "name": "MusicGen Stereo Medium",
+      "family": "MusicGen",
+      "vendor": "Meta",
+      "kind": "audio",
+      "tasks": ["t2m"],
+      "adapter": "musicgen",
+      "tier": "standard",
+      "summary": "A larger decoder for richer stereo arrangements and more detailed instrumental cues up to 30 seconds.",
+      "license": {"name": "CC BY-NC 4.0", "commercial": false, "url": "https://huggingface.co/facebook/musicgen-stereo-medium"},
+      "gated": false,
+      "homepage": "https://huggingface.co/facebook/musicgen-stereo-medium",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "facebook/musicgen-stereo-medium",
+          "revision": "2747e613fbaadc43b14257224326ef58c5c11b81",
+          "allow": [
+            "*.json",
+            "spiece.model",
+            "model.safetensors"
+          ],
+          "sizeGb": 4.075
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 0.23, "role": "encoder"},
+        {"name": "decoder", "gb": 3.74, "role": "denoiser"},
+        {"name": "audio_encoder", "gb": 0.13, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.65, "gbPerKiloToken": 0.5, "patch": 1, "vaeDecodeGb": 0.65, "vaeDecodeTiledGb": 0.65},
+      "noFp8": true,
+      "audio": {"sampleRate": 32000, "channels": 2, "minSeconds": 1, "maxSeconds": 30, "defaultSeconds": 15, "latentRate": 50},
+      "allowedLevels": ["resident"],
+      "constraints": {"multiple": 1, "minSide": 0, "maxSide": 0, "minSteps": 1, "maxSteps": 1, "minGuidance": 1, "maxGuidance": 10},
+      "tiers": [{"id": "std", "label": "32 kHz stereo", "pixels": 1}],
+      "defaults": {"tier": "std", "aspect": "1:1", "steps": 1, "guidance": 3, "seconds": 15},
+      "presets": [],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true, "lyrics": false, "nativeMusicControls": false},
+      "options": {}
+    },
+    {
+      "id": "sdxl-base",
+      "name": "SDXL Base 1.0",
+      "family": "SDXL",
+      "vendor": "Stability AI",
+      "kind": "image",
+      "tasks": ["t2i"],
+      "adapter": "sdxl",
+      "tier": "standard",
+      "summary": "General-purpose 1 MP stills with dual text encoders, adjustable guidance and negative prompts.",
+      "license": {"name": "OpenRAIL++", "commercial": true, "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0"},
+      "gated": false,
+      "homepage": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "stabilityai/stable-diffusion-xl-base-1.0",
+          "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+          "allow": [
+            "model_index.json",
+            "tokenizer/*",
+            "scheduler/*",
+            "text_encoder/*json",
+            "text_encoder/*.fp16.safetensors",
+            "unet/*json",
+            "unet/*.fp16.safetensors",
+            "vae/*json",
+            "vae/*.fp16.safetensors",
+            "tokenizer_2/*",
+            "text_encoder_2/*json",
+            "text_encoder_2/*.fp16.safetensors"
+          ],
+          "sizeGb": 6.941
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 0.25, "role": "encoder"},
+        {"name": "text_encoder_2", "gb": 1.4, "role": "encoder"},
+        {"name": "unet", "gb": 5.14, "role": "denoiser"},
+        {"name": "vae", "gb": 0.34, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.45, "gbPerKiloToken": 0.07, "patch": 8, "vaeDecodeGb": 1.65, "vaeDecodeTiledGb": 0.7},
+      "noFp8": true,
+      "allowedLevels": ["resident", "modelOffload", "sequential"],
+      "constraints": {"multiple": 8, "minSide": 256, "maxSide": 1536, "minSteps": 1, "maxSteps": 100, "minGuidance": 1, "maxGuidance": 20},
+      "tiers": [
+        {"id": "draft", "label": "0.5 MP", "pixels": 524288},
+        {"id": "standard", "label": "1 MP", "pixels": 1048576},
+        {"id": "high", "label": "1.5 MP", "pixels": 1572864}
+      ],
+      "defaults": {"tier": "standard", "aspect": "1:1", "steps": 30, "guidance": 6.5, "count": 1},
+      "presets": [
+        {"id": "draft", "label": "Draft", "tier": "draft", "steps": 15},
+        {"id": "balanced", "label": "Balanced", "tier": "standard", "steps": 30},
+        {"id": "quality", "label": "Quality", "tier": "high", "steps": 45}
+      ],
+      "features": {"negativePrompt": true, "guidance2": false, "maxRefImages": 0, "seed": true},
+      "options": {"variant": "fp16"}
+    },
+    {
+      "id": "sdxl-turbo",
+      "name": "SDXL Turbo",
+      "family": "SDXL",
+      "vendor": "Stability AI",
+      "kind": "image",
+      "tasks": ["t2i"],
+      "adapter": "sdxl",
+      "tier": "standard",
+      "summary": "One to four steps for near-immediate 512 px concepts. Guidance and negative prompts are disabled by design.",
+      "license": {"name": "Stability AI (conditional)", "commercial": true, "url": "https://huggingface.co/stabilityai/sdxl-turbo"},
+      "gated": false,
+      "homepage": "https://huggingface.co/stabilityai/sdxl-turbo",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "stabilityai/sdxl-turbo",
+          "revision": "71153311d3dbb46851df1931d3ca6e939de83304",
+          "allow": [
+            "model_index.json",
+            "tokenizer/*",
+            "scheduler/*",
+            "text_encoder/*json",
+            "text_encoder/*.fp16.safetensors",
+            "unet/*json",
+            "unet/*.fp16.safetensors",
+            "vae/*json",
+            "vae/*.fp16.safetensors",
+            "tokenizer_2/*",
+            "text_encoder_2/*json",
+            "text_encoder_2/*.fp16.safetensors"
+          ],
+          "sizeGb": 6.941
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 0.25, "role": "encoder"},
+        {"name": "text_encoder_2", "gb": 1.4, "role": "encoder"},
+        {"name": "unet", "gb": 5.14, "role": "denoiser"},
+        {"name": "vae", "gb": 0.34, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.45, "gbPerKiloToken": 0.07, "patch": 8, "vaeDecodeGb": 1.65, "vaeDecodeTiledGb": 0.7},
+      "noFp8": true,
+      "allowedLevels": ["resident", "modelOffload", "sequential"],
+      "constraints": {"multiple": 8, "minSide": 256, "maxSide": 1024, "minSteps": 1, "maxSteps": 4, "minGuidance": 0, "maxGuidance": 0},
+      "tiers": [
+        {"id": "draft", "label": "0.15 MP", "pixels": 147456},
+        {"id": "standard", "label": "0.25 MP", "pixels": 262144},
+        {"id": "high", "label": "0.5 MP", "pixels": 524288}
+      ],
+      "defaults": {"tier": "standard", "aspect": "1:1", "steps": 1, "guidance": 0, "count": 1},
+      "presets": [
+        {"id": "draft", "label": "Draft", "tier": "draft", "steps": 1},
+        {"id": "balanced", "label": "Balanced", "tier": "standard", "steps": 2},
+        {"id": "quality", "label": "Quality", "tier": "high", "steps": 4}
+      ],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true},
+      "options": {"variant": "fp16"}
+    },
+    {
+      "id": "sd-turbo",
+      "name": "SD Turbo",
+      "family": "Stable Diffusion",
+      "vendor": "Stability AI",
+      "kind": "image",
+      "tasks": ["t2i"],
+      "adapter": "sd15",
+      "tier": "standard",
+      "summary": "Compact one-step model for rapid 512 px thumbnail exploration. No classifier-free guidance.",
+      "license": {"name": "Stability AI (conditional)", "commercial": true, "url": "https://huggingface.co/stabilityai/sd-turbo"},
+      "gated": false,
+      "homepage": "https://huggingface.co/stabilityai/sd-turbo",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "stabilityai/sd-turbo",
+          "revision": "b261bac6fd2cf515557d5d0707481eafa0485ec2",
+          "allow": [
+            "model_index.json",
+            "tokenizer/*",
+            "scheduler/*",
+            "text_encoder/*json",
+            "text_encoder/*.fp16.safetensors",
+            "unet/*json",
+            "unet/*.fp16.safetensors",
+            "vae/*json",
+            "vae/*.fp16.safetensors"
+          ],
+          "sizeGb": 2.582
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 0.69, "role": "encoder"},
+        {"name": "unet", "gb": 1.74, "role": "denoiser"},
+        {"name": "vae", "gb": 0.17, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.45, "gbPerKiloToken": 0.07, "patch": 8, "vaeDecodeGb": 1.65, "vaeDecodeTiledGb": 0.7},
+      "noFp8": true,
+      "allowedLevels": ["resident", "modelOffload", "sequential"],
+      "constraints": {"multiple": 8, "minSide": 256, "maxSide": 1024, "minSteps": 1, "maxSteps": 4, "minGuidance": 0, "maxGuidance": 0},
+      "tiers": [
+        {"id": "draft", "label": "0.15 MP", "pixels": 147456},
+        {"id": "standard", "label": "0.25 MP", "pixels": 262144},
+        {"id": "high", "label": "0.5 MP", "pixels": 524288}
+      ],
+      "defaults": {"tier": "standard", "aspect": "1:1", "steps": 1, "guidance": 0, "count": 1},
+      "presets": [
+        {"id": "draft", "label": "Draft", "tier": "draft", "steps": 1},
+        {"id": "balanced", "label": "Balanced", "tier": "standard", "steps": 2},
+        {"id": "quality", "label": "Quality", "tier": "high", "steps": 4}
+      ],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 0, "seed": true},
+      "options": {"variant": "fp16"}
+    },
+    {
+      "id": "sd15",
+      "name": "Stable Diffusion 1.5",
+      "family": "Stable Diffusion",
+      "vendor": "Stable Diffusion",
+      "kind": "image",
+      "tasks": ["t2i"],
+      "adapter": "sd15",
+      "tier": "standard",
+      "summary": "Versatile 512 px baseline with a modest footprint, negative prompts and familiar guidance controls.",
+      "license": {"name": "CreativeML Open RAIL-M", "commercial": true, "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5"},
+      "gated": false,
+      "homepage": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+          "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+          "allow": [
+            "model_index.json",
+            "tokenizer/*",
+            "scheduler/*",
+            "text_encoder/*json",
+            "text_encoder/*.fp16.safetensors",
+            "unet/*json",
+            "unet/*.fp16.safetensors",
+            "vae/*json",
+            "vae/*.fp16.safetensors",
+            "feature_extractor/*",
+            "safety_checker/*json",
+            "safety_checker/*.fp16.safetensors"
+          ],
+          "sizeGb": 2.742
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 0.25, "role": "encoder"},
+        {"name": "safety_checker", "gb": 0.62, "role": "vae"},
+        {"name": "unet", "gb": 1.72, "role": "denoiser"},
+        {"name": "vae", "gb": 0.17, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.45, "gbPerKiloToken": 0.07, "patch": 8, "vaeDecodeGb": 1.65, "vaeDecodeTiledGb": 0.7},
+      "noFp8": true,
+      "allowedLevels": ["resident", "modelOffload", "sequential"],
+      "constraints": {"multiple": 8, "minSide": 256, "maxSide": 1024, "minSteps": 1, "maxSteps": 100, "minGuidance": 1, "maxGuidance": 20},
+      "tiers": [
+        {"id": "draft", "label": "0.15 MP", "pixels": 147456},
+        {"id": "standard", "label": "0.25 MP", "pixels": 262144},
+        {"id": "high", "label": "0.5 MP", "pixels": 524288}
+      ],
+      "defaults": {"tier": "standard", "aspect": "1:1", "steps": 30, "guidance": 6.5, "count": 1},
+      "presets": [
+        {"id": "draft", "label": "Draft", "tier": "draft", "steps": 15},
+        {"id": "balanced", "label": "Balanced", "tier": "standard", "steps": 30},
+        {"id": "quality", "label": "Quality", "tier": "high", "steps": 45}
+      ],
+      "features": {"negativePrompt": true, "guidance2": false, "maxRefImages": 0, "seed": true},
+      "options": {"variant": "fp16"}
+    },
+    {
+      "id": "ssd-1b",
+      "name": "SSD-1B",
+      "family": "SDXL",
+      "vendor": "Segmind",
+      "kind": "image",
+      "tasks": ["t2i"],
+      "adapter": "sdxl",
+      "tier": "standard",
+      "summary": "A compact distilled SDXL for general-purpose 1 MP images with adjustable guidance.",
+      "license": {"name": "Apache-2.0", "commercial": true, "url": "https://huggingface.co/segmind/SSD-1B"},
+      "gated": false,
+      "homepage": "https://huggingface.co/segmind/SSD-1B",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "segmind/SSD-1B",
+          "revision": "60987f37e94cd59c36b1cba832b9f97b57395a10",
+          "allow": [
+            "model_index.json",
+            "tokenizer/*",
+            "scheduler/*",
+            "text_encoder/*json",
+            "text_encoder/*.fp16.safetensors",
+            "unet/*json",
+            "unet/*.fp16.safetensors",
+            "vae/*json",
+            "vae/*.fp16.safetensors",
+            "tokenizer_2/*",
+            "text_encoder_2/*json",
+            "text_encoder_2/*.fp16.safetensors"
+          ],
+          "sizeGb": 4.469
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 0.25, "role": "encoder"},
+        {"name": "text_encoder_2", "gb": 1.4, "role": "encoder"},
+        {"name": "unet", "gb": 2.67, "role": "denoiser"},
+        {"name": "vae", "gb": 0.34, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.45, "gbPerKiloToken": 0.07, "patch": 8, "vaeDecodeGb": 1.65, "vaeDecodeTiledGb": 0.7},
+      "noFp8": true,
+      "allowedLevels": ["resident", "modelOffload", "sequential"],
+      "constraints": {"multiple": 8, "minSide": 256, "maxSide": 1536, "minSteps": 1, "maxSteps": 100, "minGuidance": 1, "maxGuidance": 20},
+      "tiers": [
+        {"id": "draft", "label": "0.5 MP", "pixels": 524288},
+        {"id": "standard", "label": "1 MP", "pixels": 1048576},
+        {"id": "high", "label": "1.5 MP", "pixels": 1572864}
+      ],
+      "defaults": {"tier": "standard", "aspect": "1:1", "steps": 30, "guidance": 6.5, "count": 1},
+      "presets": [
+        {"id": "draft", "label": "Draft", "tier": "draft", "steps": 15},
+        {"id": "balanced", "label": "Balanced", "tier": "standard", "steps": 30},
+        {"id": "quality", "label": "Quality", "tier": "high", "steps": 45}
+      ],
+      "features": {"negativePrompt": true, "guidance2": false, "maxRefImages": 0, "seed": true},
+      "options": {"variant": "fp16"}
+    },
+    {
+      "id": "segmind-vega",
+      "name": "Segmind Vega",
+      "family": "SDXL",
+      "vendor": "Segmind",
+      "kind": "image",
+      "tasks": ["t2i"],
+      "adapter": "sdxl",
+      "tier": "standard",
+      "summary": "A smaller SDXL denoiser for fast concept art and illustration on memory-constrained systems.",
+      "license": {"name": "Apache-2.0", "commercial": true, "url": "https://huggingface.co/segmind/Segmind-Vega"},
+      "gated": false,
+      "homepage": "https://huggingface.co/segmind/Segmind-Vega",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "segmind/Segmind-Vega",
+          "revision": "7714c4363e5856ff974a4f4b068e8691f26d0b40",
+          "allow": [
+            "model_index.json",
+            "tokenizer/*",
+            "scheduler/*",
+            "text_encoder/*json",
+            "text_encoder/*.fp16.safetensors",
+            "unet/*json",
+            "unet/*.fp16.safetensors",
+            "vae/*json",
+            "vae/*.fp16.safetensors",
+            "tokenizer_2/*",
+            "text_encoder_2/*json",
+            "text_encoder_2/*.fp16.safetensors"
+          ],
+          "sizeGb": 3.297
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 0.25, "role": "encoder"},
+        {"name": "text_encoder_2", "gb": 1.4, "role": "encoder"},
+        {"name": "unet", "gb": 1.5, "role": "denoiser"},
+        {"name": "vae", "gb": 0.34, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.45, "gbPerKiloToken": 0.07, "patch": 8, "vaeDecodeGb": 1.65, "vaeDecodeTiledGb": 0.7},
+      "noFp8": true,
+      "allowedLevels": ["resident", "modelOffload", "sequential"],
+      "constraints": {"multiple": 8, "minSide": 256, "maxSide": 1536, "minSteps": 1, "maxSteps": 100, "minGuidance": 1, "maxGuidance": 20},
+      "tiers": [
+        {"id": "draft", "label": "0.5 MP", "pixels": 524288},
+        {"id": "standard", "label": "1 MP", "pixels": 1048576},
+        {"id": "high", "label": "1.5 MP", "pixels": 1572864}
+      ],
+      "defaults": {"tier": "standard", "aspect": "1:1", "steps": 30, "guidance": 6.5, "count": 1},
+      "presets": [
+        {"id": "draft", "label": "Draft", "tier": "draft", "steps": 15},
+        {"id": "balanced", "label": "Balanced", "tier": "standard", "steps": 30},
+        {"id": "quality", "label": "Quality", "tier": "high", "steps": 45}
+      ],
+      "features": {"negativePrompt": true, "guidance2": false, "maxRefImages": 0, "seed": true},
+      "options": {"variant": "fp16"}
+    },
+    {
+      "id": "dreamshaper-xl",
+      "name": "DreamShaper XL",
+      "family": "SDXL",
+      "vendor": "Lykon",
+      "kind": "image",
+      "tasks": ["t2i"],
+      "adapter": "sdxl",
+      "tier": "standard",
+      "summary": "SDXL fine-tune for richly textured illustrations, portraits and fantasy environments.",
+      "license": {"name": "OpenRAIL++", "commercial": true, "url": "https://huggingface.co/Lykon/dreamshaper-xl-1-0"},
+      "gated": false,
+      "homepage": "https://huggingface.co/Lykon/dreamshaper-xl-1-0",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "Lykon/dreamshaper-xl-1-0",
+          "revision": "41e6644752a8c9aa63930e6043c4fd83c7708420",
+          "allow": [
+            "model_index.json",
+            "tokenizer/*",
+            "scheduler/*",
+            "text_encoder/*json",
+            "text_encoder/*.fp16.safetensors",
+            "unet/*json",
+            "unet/*.fp16.safetensors",
+            "vae/*json",
+            "vae/*.fp16.safetensors",
+            "tokenizer_2/*",
+            "text_encoder_2/*json",
+            "text_encoder_2/*.fp16.safetensors"
+          ],
+          "sizeGb": 7.087
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 0.25, "role": "encoder"},
+        {"name": "text_encoder_2", "gb": 1.4, "role": "encoder"},
+        {"name": "unet", "gb": 5.14, "role": "denoiser"},
+        {"name": "vae", "gb": 0.34, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.45, "gbPerKiloToken": 0.07, "patch": 8, "vaeDecodeGb": 1.65, "vaeDecodeTiledGb": 0.7},
+      "noFp8": true,
+      "allowedLevels": ["resident", "modelOffload", "sequential"],
+      "constraints": {"multiple": 8, "minSide": 256, "maxSide": 1536, "minSteps": 1, "maxSteps": 100, "minGuidance": 1, "maxGuidance": 20},
+      "tiers": [
+        {"id": "draft", "label": "0.5 MP", "pixels": 524288},
+        {"id": "standard", "label": "1 MP", "pixels": 1048576},
+        {"id": "high", "label": "1.5 MP", "pixels": 1572864}
+      ],
+      "defaults": {"tier": "standard", "aspect": "1:1", "steps": 30, "guidance": 6.5, "count": 1},
+      "presets": [
+        {"id": "draft", "label": "Draft", "tier": "draft", "steps": 15},
+        {"id": "balanced", "label": "Balanced", "tier": "standard", "steps": 30},
+        {"id": "quality", "label": "Quality", "tier": "high", "steps": 45}
+      ],
+      "features": {"negativePrompt": true, "guidance2": false, "maxRefImages": 0, "seed": true},
+      "options": {"variant": "fp16"}
+    },
+    {
+      "id": "dreamshaper-8",
+      "name": "DreamShaper 8",
+      "family": "Stable Diffusion",
+      "vendor": "Lykon",
+      "kind": "image",
+      "tasks": ["t2i"],
+      "adapter": "sd15",
+      "tier": "standard",
+      "summary": "A low-memory SD 1.5 fine-tune for stylized painting, characters and concept sketches.",
+      "license": {"name": "CreativeML Open RAIL-M", "commercial": true, "url": "https://huggingface.co/Lykon/dreamshaper-8"},
+      "gated": false,
+      "homepage": "https://huggingface.co/Lykon/dreamshaper-8",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "Lykon/dreamshaper-8",
+          "revision": "a7e52b98680b1ba8ff7bce97c7f9f2e2e5337917",
+          "allow": [
+            "model_index.json",
+            "tokenizer/*",
+            "scheduler/*",
+            "text_encoder/*json",
+            "text_encoder/*.fp16.safetensors",
+            "unet/*json",
+            "unet/*.fp16.safetensors",
+            "vae/*json",
+            "vae/*.fp16.safetensors",
+            "feature_extractor/*",
+            "safety_checker/*json",
+            "safety_checker/*.fp16.safetensors"
+          ],
+          "sizeGb": 2.742
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 0.25, "role": "encoder"},
+        {"name": "safety_checker", "gb": 0.62, "role": "vae"},
+        {"name": "unet", "gb": 1.72, "role": "denoiser"},
+        {"name": "vae", "gb": 0.17, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.45, "gbPerKiloToken": 0.07, "patch": 8, "vaeDecodeGb": 1.65, "vaeDecodeTiledGb": 0.7},
+      "noFp8": true,
+      "allowedLevels": ["resident", "modelOffload", "sequential"],
+      "constraints": {"multiple": 8, "minSide": 256, "maxSide": 1024, "minSteps": 1, "maxSteps": 100, "minGuidance": 1, "maxGuidance": 20},
+      "tiers": [
+        {"id": "draft", "label": "0.15 MP", "pixels": 147456},
+        {"id": "standard", "label": "0.25 MP", "pixels": 262144},
+        {"id": "high", "label": "0.5 MP", "pixels": 524288}
+      ],
+      "defaults": {"tier": "standard", "aspect": "1:1", "steps": 30, "guidance": 6.5, "count": 1},
+      "presets": [
+        {"id": "draft", "label": "Draft", "tier": "draft", "steps": 15},
+        {"id": "balanced", "label": "Balanced", "tier": "standard", "steps": 30},
+        {"id": "quality", "label": "Quality", "tier": "high", "steps": 45}
+      ],
+      "features": {"negativePrompt": true, "guidance2": false, "maxRefImages": 0, "seed": true},
+      "options": {"variant": "fp16"}
+    },
+    {
+      "id": "flux2-klein-base-4b",
+      "name": "FLUX.2 [klein] Base 4B",
+      "family": "FLUX.2",
+      "vendor": "Black Forest Labs",
+      "kind": "image",
+      "tasks": ["t2i", "edit"],
+      "adapter": "flux2",
+      "tier": "advanced",
+      "summary": "Undistilled generation and multi-reference editing with full guidance and a longer sampling schedule for fine control.",
+      "license": {"name": "Apache-2.0", "commercial": true, "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B"},
+      "gated": false,
+      "homepage": "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "black-forest-labs/FLUX.2-klein-base-4B",
+          "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+          "allow": [
+            "model_index.json",
+            "scheduler/*",
+            "text_encoder/*",
+            "tokenizer/*",
+            "transformer/*",
+            "vae/*"
+          ],
+          "sizeGb": 15.98
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 8.0, "role": "encoder"},
+        {"name": "transformer", "gb": 7.8, "role": "denoiser"},
+        {"name": "vae", "gb": 0.2, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.5, "gbPerKiloToken": 0.16, "patch": 16, "vaeDecodeGb": 1.6, "vaeDecodeTiledGb": 0.8},
+      "constraints": {"multiple": 16, "minSide": 256, "maxSide": 2048, "minSteps": 1, "maxSteps": 50, "minGuidance": 0, "maxGuidance": 10},
+      "tiers": [
+        {"id": "draft", "label": "0.5 MP", "pixels": 524288},
+        {"id": "standard", "label": "1 MP", "pixels": 1048576},
+        {"id": "high", "label": "2 MP", "pixels": 2097152},
+        {"id": "ultra", "label": "4 MP", "pixels": 4194304}
+      ],
+      "defaults": {"tier": "standard", "aspect": "1:1", "steps": 50, "guidance": 4, "count": 1},
+      "presets": [
+        {"id": "draft", "label": "Draft", "tier": "draft", "steps": 20},
+        {"id": "balanced", "label": "Balanced", "tier": "standard", "steps": 35},
+        {"id": "quality", "label": "Quality", "tier": "high", "steps": 50}
+      ],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 4, "seed": true},
+      "options": {}
+    },
+    {
+      "id": "flux2-klein-base-9b",
+      "name": "FLUX.2 [klein] Base 9B",
+      "family": "FLUX.2",
+      "vendor": "Black Forest Labs",
+      "kind": "image",
+      "tasks": ["t2i", "edit"],
+      "adapter": "flux2",
+      "tier": "advanced",
+      "summary": "Undistilled generation and multi-reference editing with full guidance and a longer sampling schedule for fine control.",
+      "license": {"name": "FLUX Non-Commercial", "commercial": false, "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B"},
+      "gated": true,
+      "homepage": "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B",
+      "sources": [
+        {
+          "role": "base",
+          "repo": "black-forest-labs/FLUX.2-klein-base-9B",
+          "revision": "8e4154e4c94c6eb08644d0761d404e1c28d325c2",
+          "allow": [
+            "model_index.json",
+            "scheduler/*",
+            "text_encoder/*",
+            "tokenizer/*",
+            "transformer/*",
+            "vae/*"
+          ],
+          "sizeGb": 34.723
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 16.4, "role": "encoder"},
+        {"name": "transformer", "gb": 18.2, "role": "denoiser"},
+        {"name": "vae", "gb": 0.2, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.6, "gbPerKiloToken": 0.2, "patch": 16, "vaeDecodeGb": 1.6, "vaeDecodeTiledGb": 0.8},
+      "constraints": {"multiple": 16, "minSide": 256, "maxSide": 2048, "minSteps": 1, "maxSteps": 50, "minGuidance": 0, "maxGuidance": 10},
+      "tiers": [
+        {"id": "draft", "label": "0.5 MP", "pixels": 524288},
+        {"id": "standard", "label": "1 MP", "pixels": 1048576},
+        {"id": "high", "label": "2 MP", "pixels": 2097152}
+      ],
+      "defaults": {"tier": "standard", "aspect": "1:1", "steps": 50, "guidance": 4, "count": 1},
+      "presets": [
+        {"id": "draft", "label": "Draft", "tier": "draft", "steps": 20},
+        {"id": "balanced", "label": "Balanced", "tier": "standard", "steps": 35},
+        {"id": "quality", "label": "Quality", "tier": "high", "steps": 50}
+      ],
+      "features": {"negativePrompt": false, "guidance2": false, "maxRefImages": 4, "seed": true},
+      "options": {}
+    },
+    {
+      "id": "wan21-t2v-1b",
+      "name": "Wan 2.1 T2V 1.3B",
+      "family": "Wan 2.1",
+      "vendor": "Wan-AI",
+      "kind": "video",
+      "tasks": ["t2v"],
+      "adapter": "wan22",
+      "tier": "advanced",
+      "summary": "Compact 480p text-to-video denoiser. Stream the text encoder to keep the GPU footprint low.",
+      "license": {"name": "Apache-2.0", "commercial": true, "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers"},
+      "gated": false,
+      "homepage": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+      "minSystemRamGb": 24,
+      "sources": [
+        {
+          "role": "base",
+          "repo": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+          "revision": "0fad780a534b6463e45facd96134c9f345acfa5b",
+          "allow": [
+            "model_index.json",
+            "scheduler/*",
+            "text_encoder/*",
+            "tokenizer/*",
+            "transformer/*",
+            "vae/*"
+          ],
+          "sizeGb": 28.929
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 11.4, "role": "encoder"},
+        {"name": "transformer", "gb": 2.85, "role": "denoiser"},
+        {"name": "vae", "gb": 0.52, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.8, "gbPerKiloToken": 0.09, "patch": 16, "vaeDecodeGb": 5.0, "vaeDecodeTiledGb": 1.8},
+      "video": {"fps": 16, "temporalCompression": 4, "maxFramesPerSegment": 81, "maxSeconds": 5.0625, "chainable": false},
+      "constraints": {"multiple": 16, "minSide": 256, "maxSide": 960, "minSteps": 1, "maxSteps": 80, "minGuidance": 0, "maxGuidance": 15},
+      "tiers": [{"id": "draft", "label": "480p", "pixels": 399360}],
+      "defaults": {"tier": "draft", "aspect": "16:9", "steps": 50, "guidance": 5, "seconds": 5.0, "negativePrompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"},
+      "presets": [
+        {"id": "draft", "label": "Draft", "tier": "draft", "steps": 24},
+        {"id": "balanced", "label": "Balanced", "tier": "draft", "steps": 40},
+        {"id": "quality", "label": "Quality", "tier": "draft", "steps": 50}
+      ],
+      "features": {"negativePrompt": true, "guidance2": false, "maxRefImages": 0, "seed": true},
+      "options": {}
+    },
+    {
+      "id": "wan21-t2v-14b",
+      "name": "Wan 2.1 T2V 14B",
+      "family": "Wan 2.1",
+      "vendor": "Wan-AI",
+      "kind": "video",
+      "tasks": ["t2v"],
+      "adapter": "wan22",
+      "tier": "advanced",
+      "summary": "Full-size text-to-video model for detailed shots and complex motion. Requires substantial system memory.",
+      "license": {"name": "Apache-2.0", "commercial": true, "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-14B-Diffusers"},
+      "gated": false,
+      "homepage": "https://huggingface.co/Wan-AI/Wan2.1-T2V-14B-Diffusers",
+      "minSystemRamGb": 64,
+      "sources": [
+        {
+          "role": "base",
+          "repo": "Wan-AI/Wan2.1-T2V-14B-Diffusers",
+          "revision": "38ec498cb3208fb688890f8cc7e94ede2cbd7f68",
+          "allow": [
+            "model_index.json",
+            "scheduler/*",
+            "text_encoder/*",
+            "tokenizer/*",
+            "transformer/*",
+            "vae/*"
+          ],
+          "sizeGb": 80.407
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 11.4, "role": "encoder"},
+        {"name": "transformer", "gb": 28.6, "role": "denoiser"},
+        {"name": "vae", "gb": 0.52, "role": "vae"}
+      ],
+      "activation": {"baseGb": 0.8, "gbPerKiloToken": 0.09, "patch": 16, "vaeDecodeGb": 5.0, "vaeDecodeTiledGb": 1.8},
+      "video": {"fps": 16, "temporalCompression": 4, "maxFramesPerSegment": 81, "maxSeconds": 5.0625, "chainable": false},
+      "constraints": {"multiple": 16, "minSide": 256, "maxSide": 1280, "minSteps": 1, "maxSteps": 80, "minGuidance": 0, "maxGuidance": 15},
+      "tiers": [
+        {"id": "draft", "label": "480p", "pixels": 399360},
+        {"id": "hd", "label": "720p", "pixels": 921600}
+      ],
+      "defaults": {"tier": "draft", "aspect": "16:9", "steps": 50, "guidance": 5, "seconds": 5.0, "negativePrompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"},
+      "presets": [
+        {"id": "draft", "label": "Draft", "tier": "draft", "steps": 24},
+        {"id": "balanced", "label": "Balanced", "tier": "draft", "steps": 40},
+        {"id": "quality", "label": "Quality", "tier": "hd", "steps": 40}
+      ],
+      "features": {"negativePrompt": true, "guidance2": false, "maxRefImages": 0, "seed": true},
+      "options": {}
+    },
+    {
+      "id": "wan21-i2v-14b",
+      "name": "Wan 2.1 I2V 14B",
+      "family": "Wan 2.1",
+      "vendor": "Wan-AI",
+      "kind": "video",
+      "tasks": ["i2v"],
+      "adapter": "wan22",
+      "tier": "advanced",
+      "summary": "Animate a still at 480p with dedicated visual conditioning. Chain shots from successive final frames.",
+      "license": {"name": "Apache-2.0", "commercial": true, "url": "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P-Diffusers"},
+      "gated": false,
+      "homepage": "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P-Diffusers",
+      "minSystemRamGb": 64,
+      "sources": [
+        {
+          "role": "base",
+          "repo": "Wan-AI/Wan2.1-I2V-14B-480P-Diffusers",
+          "revision": "b184e23a8a16b20f108f727c902e769e873ffc73",
+          "allow": [
+            "model_index.json",
+            "scheduler/*",
+            "text_encoder/*",
+            "tokenizer/*",
+            "transformer/*",
+            "vae/*",
+            "image_encoder/*",
+            "image_processor/*"
+          ],
+          "sizeGb": 90.098
+        }
+      ],
+      "components": [
+        {"name": "text_encoder", "gb": 11.4, "role": "encoder"},
+        {"name": "transformer", "gb": 32.9, "role": "denoiser"},
+        {"name": "vae", "gb": 0.52, "role": "vae"},
+        {"name": "image_encoder", "gb": 0.65, "role": "encoder"}
+      ],
+      "activation": {"baseGb": 0.8, "gbPerKiloToken": 0.09, "patch": 16, "vaeDecodeGb": 5.0, "vaeDecodeTiledGb": 1.8},
+      "video": {"fps": 16, "temporalCompression": 4, "maxFramesPerSegment": 81, "maxSeconds": 60, "chainable": true},
+      "constraints": {"multiple": 16, "minSide": 256, "maxSide": 960, "minSteps": 1, "maxSteps": 80, "minGuidance": 0, "maxGuidance": 15},
+      "tiers": [{"id": "draft", "label": "480p", "pixels": 399360}],
+      "defaults": {"tier": "draft", "aspect": "16:9", "steps": 50, "guidance": 5, "seconds": 5.0, "negativePrompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"},
+      "presets": [
+        {"id": "draft", "label": "Draft", "tier": "draft", "steps": 24},
+        {"id": "balanced", "label": "Balanced", "tier": "draft", "steps": 40},
+        {"id": "quality", "label": "Quality", "tier": "draft", "steps": 50}
+      ],
+      "features": {"negativePrompt": true, "guidance2": false, "maxRefImages": 1, "seed": true},
+      "options": {}
+    }
+  ]
+}
